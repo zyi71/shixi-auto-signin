@@ -1,0 +1,32 @@
+# Replace your-org with the owner of your CNB secret repository before use.
+main:
+  push:
+    - &base
+      name: cloud-login-check
+      docker:
+        build:
+          dockerfile: Dockerfile.cnb
+          by:
+            - requirements.txt
+          versionBy:
+            - Dockerfile.cnb
+            - requirements.txt
+      imports:
+        - https://cnb.cool/your-org/shixi-signin-secrets/-/blob/main/shixi.yml
+      env:
+        TZ: Asia/Shanghai
+        SHIXI_DATA_DIR: /tmp/shixi-data
+        SHIXI_BROWSER_CHANNEL: ""
+        SHIXI_PROOF_PATH: ""
+        SHIXI_FIRST_TIME: "09:00"
+        SHIXI_SECOND_TIME: "18:00"
+      stages:
+        - name: verify-login-and-attendance
+          script: python opener.py --mode open
+  web_trigger: &scheduled
+    - <<: *base
+      name: daily-signin
+      stages:
+        - name: submit-scheduled-signin
+          script: python opener.py --mode submit --scheduled
+  "crontab: 0 9,18 * * *": *scheduled

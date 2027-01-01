@@ -1,0 +1,13 @@
+.git
+.env
+.env.*
+.venv
+venv
+data
+runs
+work
+outputs
+__pycache__
+*.pyc
+tests
+shixi.yml

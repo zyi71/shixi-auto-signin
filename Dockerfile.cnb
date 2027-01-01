@@ -1,0 +1,10 @@
+FROM python:3.12-bookworm
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PLAYWRIGHT_BROWSERS_PATH=/ms-playwright \
+    TZ=Asia/Shanghai
+WORKDIR /opt/shixi
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt \
+    && python -m playwright install --with-deps chromium
+WORKDIR /workspace
